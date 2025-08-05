@@ -1,0 +1,19 @@
+# Minimal Quartus II .qsf
+# Edit FAMILY and DEVICE to match your FPGA, and TOP_LEVEL_ENTITY if you rename the top.
+
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE6E22C8
+
+# Use VHDL-2008 for convenience
+set_global_assignment -name VHDL_INPUT_VERSION VHDL_2008
+
+# Project revision/top
+set_global_assignment -name TOP_LEVEL_ENTITY top_stub
+
+# Search paths (Quartus will recurse from src if desired, but we keep it explicit)
+set_global_assignment -name SEARCH_PATH src
+set_global_assignment -name SEARCH_PATH src/pkg
+set_global_assignment -name SEARCH_PATH src/core
+
+# Source files
+set_global_assignment -name VHDL_FILE src/core/top_stub.vhd
